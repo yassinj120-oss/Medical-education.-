@@ -1,46 +1,409 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Medical Learning Hub - منصة طبية تعليمية تفاعلية للطلاب">
-<title>Medical Learning Hub | المنصة الطبية التعليمية</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="description" content="Medical Learning Hub - منصة طبية تعليمية تفاعلية للطلاب">
+  <meta name="theme-color" content="#041b2b">
+
+  <title>Medical Learning Hub | المنصة الطبية التعليمية</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
+
 <div class="app-shell">
-<header class="topbar">
-  <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
-  <div class="brand"><div class="brand-mark">⚕</div><div><b>المنصة الطبية التعليمية</b><small>Medical Learning Hub</small></div></div>
-  <div class="top-search"><span>⌕</span><input id="searchInput" placeholder="ابحث عن قسم، موضوع، عضو أو مرض..." aria-label="Search"><kbd>⌘ K</kbd></div>
-  <div class="top-actions"><button class="icon-btn" title="Bookmarks" id="bookmarkBtn">☆</button><button class="icon-btn notification" title="Notifications">♧<i></i></button><button class="icon-btn" title="Settings">⚙</button><div class="avatar">YL</div></div>
-</header>
-<div class="layout">
-<aside class="sidebar" id="sidebar">
-  <div class="side-heading"><span>المسارات التعليمية</span><span class="muted">LEARNING PATHS</span></div>
-  <button class="nav-item active" data-view="home"><span class="nav-icon">⌂</span><span><b>الرئيسية</b><small>Home Dashboard</small></span></button>
-  <button class="nav-item" data-view="medicine"><span class="nav-icon">✚</span><span><b>كلية الطب العام</b><small>General Medicine</small></span></button>
-  <div class="side-divider"></div>
-  <div class="side-heading"><span>مواد كلية الطب</span><span class="muted">MEDICINE</span></div>
-  <button class="nav-item subject" data-view="anatomy"><span class="nav-icon cyan">♙</span><span><b>التشريح</b><small>Anatomy</small></span></button>
-  <button class="nav-item subject" data-view="physiology"><span class="nav-icon pink">♡</span><span><b>وظائف الأعضاء</b><small>Physiology</small></span></button>
-  <button class="nav-item subject" data-view="pathology"><span class="nav-icon violet">◉</span><span><b>علم الأمراض</b><small>Pathology</small></span></button>
-  <button class="nav-item subject" data-view="pharmacology"><span class="nav-icon green">⚕</span><span><b>علم الأدوية</b><small>Pharmacology</small></span></button>
-  <button class="nav-item subject" data-view="microbiology"><span class="nav-icon gold">♧</span><span><b>الأحياء المجهرية</b><small>Microbiology</small></span></button>
-  <button class="nav-item subject" data-view="biochemistry"><span class="nav-icon blue">⌬</span><span><b>الكيمياء الحيوية</b><small>Biochemistry</small></span></button>
-  <button class="nav-item subject" data-view="hematology"><span class="nav-icon red">◌</span><span><b>علم الدم</b><small>Hematology</small></span></button>
-  <button class="nav-item subject" data-view="immunology"><span class="nav-icon teal">⛨</span><span><b>علم المناعة</b><small>Immunology</small></span></button>
-  <button class="nav-item subject" data-view="clinical"><span class="nav-icon orange">☷</span><span><b>الأمراض السريرية</b><small>Clinical Medicine</small></span></button>
-  <div class="side-divider"></div><div class="side-heading"><span>أدوات الطالب</span></div>
-  <button class="nav-item" data-view="library"><span class="nav-icon">▤</span><span><b>المكتبة الطبية</b><small>Medical Library</small></span></button>
-  <button class="nav-item" data-view="cases"><span class="nav-icon">☑</span><span><b>الحالات السريرية</b><small>Clinical Cases</small></span></button>
-  <button class="nav-item" data-view="exams"><span class="nav-icon">✎</span><span><b>الاختبارات</b><small>Quizzes & Exams</small></span></button>
-</aside>
-<main id="main" class="main-content"></main>
+
+  <!-- TOP HEADER -->
+  <header class="topbar">
+
+    <button class="icon-btn back-btn" id="backBtn" aria-label="رجوع">
+      ‹
+    </button>
+
+    <div class="brand">
+
+      <div class="brand-mark">
+        ⚕
+      </div>
+
+      <div class="brand-text">
+        <b>المنصة الطبية التعليمية</b>
+        <small>Medical Learning Hub</small>
+      </div>
+
+    </div>
+
+    <div class="top-search">
+
+      <span class="search-icon">⌕</span>
+
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="ابحث عن تخصص، موضوع، عضو، مرض..."
+        aria-label="البحث في المنصة"
+      >
+
+      <button class="search-mic" aria-label="Voice Search">
+        🎙
+      </button>
+
+    </div>
+
+    <div class="top-actions">
+
+      <button
+        class="icon-btn"
+        id="bookmarkBtn"
+        title="المفضلة"
+        aria-label="المفضلة"
+      >
+        ☆
+      </button>
+
+      <button
+        class="icon-btn notification"
+        id="notificationBtn"
+        title="الإشعارات"
+        aria-label="الإشعارات"
+      >
+        ♧
+        <i></i>
+      </button>
+
+      <button
+        class="icon-btn"
+        id="settingsBtn"
+        title="الإعدادات"
+        aria-label="الإعدادات"
+      >
+        ⚙
+      </button>
+
+      <div class="avatar" title="الطالب">
+        YL
+      </div>
+
+    </div>
+
+    <button
+      class="icon-btn mobile-menu-btn"
+      id="menuBtn"
+      aria-label="فتح القائمة"
+    >
+      ☰
+    </button>
+
+  </header>
+
+
+  <!-- MAIN APP LAYOUT -->
+  <div class="layout">
+
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="side-heading">
+        <span>المسارات التعليمية</span>
+        <span class="muted">LEARNING PATHS</span>
+      </div>
+
+
+      <button class="nav-item active" data-view="home">
+
+        <span class="nav-icon">⌂</span>
+
+        <span>
+          <b>الرئيسية</b>
+          <small>Home Dashboard</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item" data-view="medicine">
+
+        <span class="nav-icon">✚</span>
+
+        <span>
+          <b>كلية الطب العام</b>
+          <small>General Medicine</small>
+        </span>
+
+      </button>
+
+
+      <div class="side-divider"></div>
+
+
+      <div class="side-heading">
+
+        <span>مواد كلية الطب</span>
+
+        <span class="muted">MEDICINE</span>
+
+      </div>
+
+
+      <button class="nav-item subject" data-view="anatomy">
+
+        <span class="nav-icon cyan">♙</span>
+
+        <span>
+          <b>التشريح</b>
+          <small>Anatomy</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="physiology">
+
+        <span class="nav-icon pink">♡</span>
+
+        <span>
+          <b>وظائف الأعضاء</b>
+          <small>Physiology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="pathology">
+
+        <span class="nav-icon violet">◉</span>
+
+        <span>
+          <b>علم الأمراض</b>
+          <small>Pathology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="pharmacology">
+
+        <span class="nav-icon green">⚕</span>
+
+        <span>
+          <b>علم الأدوية</b>
+          <small>Pharmacology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="microbiology">
+
+        <span class="nav-icon gold">♧</span>
+
+        <span>
+          <b>الأحياء المجهرية</b>
+          <small>Microbiology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="biochemistry">
+
+        <span class="nav-icon blue">⌬</span>
+
+        <span>
+          <b>الكيمياء الحيوية</b>
+          <small>Biochemistry</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="hematology">
+
+        <span class="nav-icon red">◌</span>
+
+        <span>
+          <b>علم الدم</b>
+          <small>Hematology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="immunology">
+
+        <span class="nav-icon teal">⛨</span>
+
+        <span>
+          <b>علم المناعة</b>
+          <small>Immunology</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item subject" data-view="clinical">
+
+        <span class="nav-icon orange">☷</span>
+
+        <span>
+          <b>الأمراض السريرية</b>
+          <small>Clinical Medicine</small>
+        </span>
+
+      </button>
+
+
+      <div class="side-divider"></div>
+
+
+      <div class="side-heading">
+        <span>أدوات الطالب</span>
+      </div>
+
+
+      <button class="nav-item" data-view="library">
+
+        <span class="nav-icon">▤</span>
+
+        <span>
+          <b>المكتبة الطبية</b>
+          <small>Medical Library</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item" data-view="cases">
+
+        <span class="nav-icon">☑</span>
+
+        <span>
+          <b>الحالات السريرية</b>
+          <small>Clinical Cases</small>
+        </span>
+
+      </button>
+
+
+      <button class="nav-item" data-view="exams">
+
+        <span class="nav-icon">✎</span>
+
+        <span>
+          <b>الاختبارات</b>
+          <small>Quizzes & Exams</small>
+        </span>
+
+      </button>
+
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main
+      id="main"
+      class="main-content"
+      aria-live="polite"
+    >
+
+    </main>
+
+
+  </div>
+
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <footer class="bottom-bar">
+
+    <button data-view="home" class="bottom-item active">
+
+      <span>⌂</span>
+
+      الرئيسية
+
+    </button>
+
+
+    <button data-view="medicine" class="bottom-item">
+
+      <span>✚</span>
+
+      الطب
+
+    </button>
+
+
+    <button data-view="library" class="bottom-item">
+
+      <span>▤</span>
+
+      المكتبة
+
+    </button>
+
+
+    <button data-view="cases" class="bottom-item">
+
+      <span>☑</span>
+
+      الحالات
+
+    </button>
+
+
+    <button data-view="exams" class="bottom-item">
+
+      <span>✎</span>
+
+      الاختبارات
+
+    </button>
+
+  </footer>
+
+
 </div>
-<footer class="bottom-bar"><button data-view="home" class="bottom-item active"><span>⌂</span>الرئيسية</button><button data-view="medicine" class="bottom-item"><span>✚</span>الطب</button><button data-view="library" class="bottom-item"><span>▤</span>المكتبة</button><button data-view="cases" class="bottom-item"><span>☑</span>الحالات</button><button data-view="exams" class="bottom-item"><span>✎</span>الاختبارات</button></footer>
+
+
+<!-- MODAL -->
+<div
+  id="modal"
+  class="modal-backdrop hidden"
+  role="dialog"
+  aria-modal="true"
+>
+
+  <div class="modal">
+
+    <button
+      class="close-modal"
+      id="closeModal"
+      aria-label="إغلاق"
+    >
+      ×
+    </button>
+
+    <div id="modalContent">
+
+    </div>
+
+  </div>
+
 </div>
-<div id="modal" class="modal-backdrop hidden"><div class="modal"><button class="close-modal" id="closeModal">×</button><div id="modalContent"></div></div></div>
+
+
 <script src="app.js"></script>
-</body></html>
+
+</body>
+</html>
